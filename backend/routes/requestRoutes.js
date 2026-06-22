@@ -16,3 +16,5 @@ router.get("/", protect, isAdmin, getAllRequests);
 router.put("/:id/status", protect, isAdmin, updateRequestStatus);
 
 module.exports = router;
+
+
