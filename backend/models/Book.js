@@ -1,6 +1,5 @@
 const mongoose = require("mongoose");
 
-// Represents one book in the catalogue.
 const bookSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },

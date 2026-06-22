@@ -1,8 +1,6 @@
 const Book = require("../models/Book");
 
-// GET /api/books
-// Supports search, category filter, price filter, and pagination via query params:
-// /api/books?keyword=harry&category=Fiction&minPrice=100&maxPrice=2000&page=1&limit=8
+
 const getBooks = async (req, res) => {
   try {
     const { keyword, category, minPrice, maxPrice, page = 1, limit = 8 } = req.query;
@@ -48,7 +46,7 @@ const getBooks = async (req, res) => {
   }
 };
 
-// GET /api/books/:id
+
 const getBookById = async (req, res) => {
   try {
     const book = await Book.findById(req.params.id);
@@ -61,7 +59,7 @@ const getBookById = async (req, res) => {
   }
 };
 
-// POST /api/books  (admin only)
+
 const createBook = async (req, res) => {
   try {
     const book = await Book.create(req.body);
@@ -71,7 +69,6 @@ const createBook = async (req, res) => {
   }
 };
 
-// PUT /api/books/:id  (admin only)
 const updateBook = async (req, res) => {
   try {
     const book = await Book.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
@@ -84,7 +81,6 @@ const updateBook = async (req, res) => {
   }
 };
 
-// DELETE /api/books/:id  (admin only)
 const deleteBook = async (req, res) => {
   try {
     const book = await Book.findByIdAndDelete(req.params.id);

@@ -10,3 +10,4 @@ router.post("/", addToWishlist);
 router.delete("/:id", removeFromWishlist);
 
 module.exports = router;
+

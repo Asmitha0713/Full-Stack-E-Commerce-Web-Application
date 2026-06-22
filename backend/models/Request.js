@@ -1,8 +1,6 @@
 const mongoose = require("mongoose");
 
-// A "request" is created when a user asks the admin for a book
-// (e.g. wants more copies than are in stock, or wants it reserved).
-// The admin then accepts or rejects it from the admin dashboard.
+
 const requestSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },

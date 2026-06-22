@@ -1,8 +1,6 @@
 const Request = require("../models/Request");
 const Book = require("../models/Book");
 
-// POST /api/requests — a logged-in user asks the admin for a book
-// (e.g. wants a copy reserved, or wants more than current stock allows).
 const createRequest = async (req, res) => {
   try {
     const { bookId, quantity, message } = req.body;
@@ -25,7 +23,6 @@ const createRequest = async (req, res) => {
   }
 };
 
-// GET /api/requests/my — the logged-in user's own request history + status.
 const getMyRequests = async (req, res) => {
   try {
     const requests = await Request.find({ user: req.user._id })
@@ -37,8 +34,7 @@ const getMyRequests = async (req, res) => {
   }
 };
 
-// GET /api/requests  (admin only) — every request from every user, newest first.
-// Supports ?status=pending|accepted|rejected and ?page=&limit= for pagination.
+
 const getAllRequests = async (req, res) => {
   try {
     const { status, page = 1, limit = 10 } = req.query;
@@ -68,7 +64,7 @@ const getAllRequests = async (req, res) => {
   }
 };
 
-// PUT /api/requests/:id/status  (admin only) — accept or reject a request.
+
 const updateRequestStatus = async (req, res) => {
   try {
     const { status } = req.body; // expected: "accepted" or "rejected"

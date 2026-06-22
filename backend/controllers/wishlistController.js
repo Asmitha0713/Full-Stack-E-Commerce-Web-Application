@@ -1,7 +1,7 @@
 const WishlistItem = require("../models/WishlistItem");
 const Book = require("../models/Book");
 
-// GET /api/wishlist
+
 const getWishlist = async (req, res) => {
   try {
     const items = await WishlistItem.find({ user: req.user._id }).populate("book");
@@ -11,7 +11,7 @@ const getWishlist = async (req, res) => {
   }
 };
 
-// POST /api/wishlist
+
 const addToWishlist = async (req, res) => {
   try {
     const { bookId } = req.body;
@@ -34,7 +34,6 @@ const addToWishlist = async (req, res) => {
   }
 };
 
-// DELETE /api/wishlist/:id
 const removeFromWishlist = async (req, res) => {
   try {
     const item = await WishlistItem.findOneAndDelete({ _id: req.params.id, user: req.user._id });

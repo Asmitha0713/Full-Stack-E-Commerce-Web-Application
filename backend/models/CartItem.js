@@ -1,8 +1,5 @@
 const mongoose = require("mongoose");
 
-// Each document = one book inside one user's cart.
-// The unique index on (user, book) is what enforces "no duplicate cart item"
-// at the database level — a second add will be caught and handled as a quantity update.
 const cartItemSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },

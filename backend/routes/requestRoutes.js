@@ -12,7 +12,6 @@ const { requestRules } = require("../middleware/validators");
 router.post("/", protect, requestRules, createRequest);
 router.get("/my", protect, getMyRequests);
 
-// Admin-only: see and respond to every user's requests.
 router.get("/", protect, isAdmin, getAllRequests);
 router.put("/:id/status", protect, isAdmin, updateRequestStatus);
 

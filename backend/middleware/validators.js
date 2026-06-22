@@ -1,7 +1,5 @@
 const { body, validationResult } = require("express-validator");
 
-// Runs after the rule chains below; if any rule failed, it stops the
-// request here with a clean JSON error instead of letting bad data through.
 const handleValidation = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {

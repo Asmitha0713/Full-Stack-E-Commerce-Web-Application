@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 
-// One document per user. Passwords are NEVER stored in plain text —
-// they are hashed with bcrypt before saving (see authController.js).
+
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },

@@ -2,7 +2,7 @@ const User = require("../models/User");
 const Book = require("../models/Book");
 const Request = require("../models/Request");
 
-// GET /api/admin/stats — live counts shown on the admin dashboard.
+
 const getDashboardStats = async (req, res) => {
   try {
     const [totalUsers, totalBooks, totalRequests, accepted, rejected, pending, bannedUsers] = await Promise.all([
@@ -24,7 +24,6 @@ const getDashboardStats = async (req, res) => {
   }
 };
 
-// GET /api/admin/users  — list all customer accounts (for the admin to manage / ban).
 const getAllUsers = async (req, res) => {
   try {
     const users = await User.find({ role: "user" }).select("-password").sort({ createdAt: -1 });
@@ -34,7 +33,7 @@ const getAllUsers = async (req, res) => {
   }
 };
 
-// PUT /api/admin/users/:id/ban — toggle a user's banned status.
+
 const toggleBanUser = async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
